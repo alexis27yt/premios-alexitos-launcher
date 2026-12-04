@@ -10,3 +10,5 @@ Rama solo con archivos para descargar.
 `voces/`: es_MX-claude-high (Apache-2.0) y es_MX-ald-medium (Unlicense) de https://huggingface.co/rhasspy/piper-voices. Al .json de ald se le quitaron los fonemas de dos letras para que funcione con esta versión de Piper.
 
 `premios-alexitos-pack.zip`: pack de texturas de la gala (lo manda el server al entrar).
+
+`vosk-modelo-es.zip`: vosk-model-small-es-0.42 (Apache-2.0, https://alphacephei.com/vosk/models) para contestarle a la prensa con la voz.
