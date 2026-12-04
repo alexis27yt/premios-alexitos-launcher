@@ -23,6 +23,7 @@ public final class Evento {
         Path juego = Datos.juego();
         List<Red.Archivo> lista = new ArrayList<>();
         List<Union> uniones = new ArrayList<>();
+        List<Extraer> extraer = new ArrayList<>();
         Set<String> mods = new HashSet<>();
         for (JsonElement e : m.getAsJsonArray("archivos")) {
             JsonObject a = e.getAsJsonObject();
@@ -45,6 +46,10 @@ public final class Evento {
                     uniones.add(new Union(entero, piezas));
                 }
             } else lista.add(entero);
+            if (a.has("extraer")) {
+                Path dir = juego.resolve(a.get("extraer").getAsString()).normalize();
+                if (dir.startsWith(juego)) extraer.add(new Extraer(f, dir, a.get("sha1").getAsString()));
+            }
             if (destino.startsWith("mods/")) mods.add(f.getFileName().toString());
         }
         // carpeta de mods cerrada: se borra lo que no venga en el manifiesto
@@ -59,6 +64,7 @@ public final class Evento {
         Red.bajarTodos(lista, (h, t) -> aviso.estado("Descargando los archivos del evento… " + h / (1024 * 1024) + " de " + t / (1024 * 1024) + " MB",
                 0.68 + 0.27 * h / (double) t));
         for (Union u : uniones) unir(u);
+        for (Extraer x : extraer) descomprimir(x);
         opciones(juego, m);
         servidores(juego, servidor, puerto);
         String nuevo = null;
@@ -70,6 +76,28 @@ public final class Evento {
     }
 
     private record Union(Red.Archivo destino, List<Path> piezas) {}
+    private record Extraer(Path zip, Path dir, String sha1) {}
+
+    /** Descomprime un .zip (p. ej. Piper) si no se ha hecho con esta versión. Quita la carpeta de arriba del zip. */
+    private static void descomprimir(Extraer x) throws IOException {
+        Path marca = x.dir().resolve(".version");
+        if (Files.exists(marca) && Files.readString(marca).trim().equalsIgnoreCase(x.sha1())) return;
+        Files.createDirectories(x.dir());
+        try (java.util.zip.ZipFile z = new java.util.zip.ZipFile(x.zip().toFile())) {
+            for (var it = z.entries().asIterator(); it.hasNext(); ) {
+                java.util.zip.ZipEntry e = it.next();
+                String n = e.getName().replace('\\', '/');
+                int i = n.indexOf('/');
+                if (i < 0 || i == n.length() - 1) continue;
+                Path f = x.dir().resolve(n.substring(i + 1)).normalize();
+                if (!f.startsWith(x.dir())) continue;                 // nada fuera de la carpeta
+                if (e.isDirectory()) { Files.createDirectories(f); continue; }
+                Files.createDirectories(f.getParent());
+                try (var in = z.getInputStream(e)) { Files.copy(in, f, java.nio.file.StandardCopyOption.REPLACE_EXISTING); }
+            }
+        }
+        Files.writeString(marca, x.sha1());
+    }
 
     private static void unir(Union u) throws IOException {
         Path f = u.destino().destino(), tmp = f.resolveSibling(f.getFileName() + ".uniendo");

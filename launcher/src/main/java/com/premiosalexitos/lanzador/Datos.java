@@ -13,7 +13,7 @@ import java.time.format.DateTimeFormatter;
 
 /** Carpetas, ajustes guardados y bitácora del launcher. */
 public final class Datos {
-    public static final String VERSION = "1.1.0";
+    public static final String VERSION = "1.2.0";
     /** Archivos de control (en la rama main del repositorio). */
     public static final String BASE = System.getProperty("premios.base", "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/main/");
     public static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();

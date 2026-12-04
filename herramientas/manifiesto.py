@@ -14,7 +14,9 @@ MODRINTH = {   # slug: versión exacta para 1.21.11
 }
 # archivo de la rama descargas -> (destino dentro de la carpeta del juego, sistema o None)
 PROPIOS = {"premiosalexitos-mod.jar": ("mods/premiosalexitos-mod.jar", None),
-           "ffmpeg.exe": ("premios/ffmpeg/ffmpeg.exe", "windows")}
+           "ffmpeg.exe": ("premios/ffmpeg/ffmpeg.exe", "windows"),
+           "piper_windows.zip": ("premios/piper.zip", "windows")}
+EXTRAER = {"piper_windows.zip": "premios/piper"}   # zips que el launcher descomprime
 PIEZA = int(os.environ.get("PIEZA_MB", "95")) * 1024 * 1024
 
 
@@ -47,6 +49,8 @@ def main():
         a = {"destino": destino, "url": base + nombre, "sha1": sha1(p), "tam": os.path.getsize(p)}
         if so:
             a["so"] = so
+        if nombre in EXTRAER:
+            a["extraer"] = EXTRAER[nombre]
         archivos.append(a)
     # videos: se parten en piezas
     vids = sys.argv[4] if len(sys.argv) > 4 else None
@@ -72,7 +76,7 @@ def main():
                     partes.append({"url": f"{base}videos/{pn}", "sha1": hashlib.sha1(b).hexdigest(), "tam": len(b)})
                     i += 1
             archivos.append({"destino": f"premios/videos/{n}", "sha1": sha1(p), "tam": os.path.getsize(p), "partes": partes})
-    # voces (7c)
+    # voces de la prensa (modelos de Piper): todo lo que haya en voces/
     for sub in ("voces",):
         d = os.path.join(carpeta, sub)
         if os.path.isdir(d):

@@ -39,8 +39,8 @@
     {
       "destino": "mods/premiosalexitos-mod.jar",
       "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/premiosalexitos-mod.jar",
-      "sha1": "672c92cbe10368b68bd21ef81f2043169acbbc75",
-      "tam": 563987
+      "sha1": "a79bdf0c89a7ac52acef50ef1358498439737c8b",
+      "tam": 565725
     },
     {
       "destino": "premios/ffmpeg/ffmpeg.exe",
@@ -48,13 +48,45 @@
       "sha1": "5f512784c8b2f4a1990a9b3882f0d827637eac4d",
       "tam": 4232192,
       "so": "windows"
+    },
+    {
+      "destino": "premios/piper.zip",
+      "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/piper_windows.zip",
+      "sha1": "48b7ae8a46c07124aacbd112a1ba0ed4a913e3f0",
+      "tam": 22477236,
+      "so": "windows",
+      "extraer": "premios/piper"
+    },
+    {
+      "destino": "premios/voces/es_MX-ald-medium.onnx",
+      "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/voces/es_MX-ald-medium.onnx",
+      "sha1": "23f0c1b5cf4793a19e794e65034f2046dc9da3f5",
+      "tam": 63221984
+    },
+    {
+      "destino": "premios/voces/es_MX-ald-medium.onnx.json",
+      "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/voces/es_MX-ald-medium.onnx.json",
+      "sha1": "00e426dc709a4398126ac284f0c05ec53371cdea",
+      "tam": 3040
+    },
+    {
+      "destino": "premios/voces/es_MX-claude-high.onnx",
+      "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/voces/es_MX-claude-high.onnx",
+      "sha1": "6fb8dbfcea9a48700f014f38c52a983ae53bfcba",
+      "tam": 63122309
+    },
+    {
+      "destino": "premios/voces/es_MX-claude-high.onnx.json",
+      "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/voces/es_MX-claude-high.onnx.json",
+      "sha1": "c656223a694c74adcce2109b2ecd40ce20c21500",
+      "tam": 4963
     }
   ],
   "pack": "",
   "launcher": {
-    "version": "1.1.0",
+    "version": "1.2.0",
     "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/launcher.jar",
-    "sha1": "94b572e56a8f8c490ecfca697c8682e1e4637019",
-    "tam": 1856687
+    "sha1": "8e74d56a478448a8c475bb48b725eab70d3a35ff",
+    "tam": 1858367
   }
 }
