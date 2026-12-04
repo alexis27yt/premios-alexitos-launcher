@@ -6,7 +6,7 @@ SetCompressor /SOLID lzma
 
 !define NOMBRE "Premios Alexitos 2026"
 !define CARPETA "PremiosAlexitos2026"
-!define VERSION "1.2.0"
+!define VERSION "1.2.1"
 !define DESINST "Software\Microsoft\Windows\CurrentVersion\Uninstall\${CARPETA}"
 
 Name "${NOMBRE}"
@@ -29,8 +29,10 @@ VIAddVersionKey "LegalCopyright" "alexis27yt"
 !define MUI_HEADERIMAGE_BITMAP "cabecera.bmp"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "¡Bienvenido a los Premios Alexitos 2026!"
-!define MUI_WELCOMEPAGE_TEXT "Esto instala el launcher oficial de la gala.$\r$\n$\r$\nNo necesitas tener Minecraft ni Java: el launcher baja todo solo la primera vez que le das JUGAR.$\r$\n$\r$\nDale Siguiente para continuar."
+!define MUI_WELCOMEPAGE_TEXT "Esto instala el launcher oficial de la gala.$\r$\n$\r$\nNo necesitas tener Minecraft ni Java: el launcher baja todo solo la primera vez que le das JUGAR.$\r$\n$\r$\nDale Instalar para continuar."
 !define MUI_FINISHPAGE_RUN
+!define MUI_FINISHPAGE_TITLE "¡Listo!"
+!define MUI_FINISHPAGE_TEXT "El launcher de los Premios Alexitos 2026 quedó instalado. Tienes un acceso directo en el escritorio."
 !define MUI_FINISHPAGE_RUN_TEXT "Abrir el launcher ahora"
 !define MUI_FINISHPAGE_RUN_FUNCTION Abrir
 

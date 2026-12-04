@@ -39,8 +39,8 @@
     {
       "destino": "mods/premiosalexitos-mod.jar",
       "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/premiosalexitos-mod.jar",
-      "sha1": "a79bdf0c89a7ac52acef50ef1358498439737c8b",
-      "tam": 565725
+      "sha1": "bd4b043d1bc12cbf38ef2d9496ba774e501232e0",
+      "tam": 1950942
     },
     {
       "destino": "premios/ffmpeg/ffmpeg.exe",
@@ -96,9 +96,9 @@
   ],
   "pack": "",
   "launcher": {
-    "version": "1.2.0",
+    "version": "1.2.1",
     "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/launcher.jar",
-    "sha1": "8e74d56a478448a8c475bb48b725eab70d3a35ff",
-    "tam": 1858367
+    "sha1": "3a537c8009c657a6c82c00ba4de48db8cf59cebc",
+    "tam": 1858388
   }
 }

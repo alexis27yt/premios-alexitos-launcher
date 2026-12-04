@@ -135,6 +135,7 @@ public final class Evento {
             o.put("key_key.premiosalexitos.hablar", "key.keyboard.v");
         }
         o.put("lang", "es_mx");
+        o.put("darkMojangStudiosBackground", "true");   // pantalla de carga negra con el logo de la gala
         // el pack de la gala lo manda el server; aquí solo si el manifiesto pide uno local
         String pack = m.has("pack") ? m.get("pack").getAsString() : "";
         o.put("resourcePacks", pack.isBlank() ? "[\"vanilla\"]" : "[\"vanilla\",\"file/" + pack + "\"]");
