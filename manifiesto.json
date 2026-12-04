@@ -58,6 +58,18 @@
       "extraer": "premios/piper"
     },
     {
+      "destino": "premios/videos/prueba.mp4",
+      "sha1": "ab02ff6dab41f1b639e26897d9b7ba26891d3a5d",
+      "tam": 15899620,
+      "partes": [
+        {
+          "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/videos/prueba.mp4.00",
+          "sha1": "ab02ff6dab41f1b639e26897d9b7ba26891d3a5d",
+          "tam": 15899620
+        }
+      ]
+    },
+    {
       "destino": "premios/voces/es_MX-ald-medium.onnx",
       "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/voces/es_MX-ald-medium.onnx",
       "sha1": "23f0c1b5cf4793a19e794e65034f2046dc9da3f5",
