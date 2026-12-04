@@ -1,0 +1,53 @@
+{
+  "archivos": [
+    {
+      "destino": "mods/fabric-api-0.141.7+1.21.11.jar",
+      "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/aBAd8A8F/fabric-api-0.141.7%2B1.21.11.jar",
+      "sha1": "e5805026aba354802b6117cc69ec483650909a73",
+      "tam": 2426111
+    },
+    {
+      "destino": "mods/sodium-fabric-0.8.15-beta.2+mc1.21.11.jar",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/UzQrEoZh/sodium-fabric-0.8.15-beta.2%2Bmc1.21.11.jar",
+      "sha1": "7a6a01301d2ead55fff656da616c1083195e3a81",
+      "tam": 1915380
+    },
+    {
+      "destino": "mods/lithium-fabric-0.21.4+mc1.21.11.jar",
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/Ow7wA0kG/lithium-fabric-0.21.4%2Bmc1.21.11.jar",
+      "sha1": "203bdcb26e97b3217b045e1182651a7d7b6462ec",
+      "tam": 900462
+    },
+    {
+      "destino": "mods/ferritecore-8.2.0-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/Ii0gP3D8/ferritecore-8.2.0-fabric.jar",
+      "sha1": "c2e2f5e008f5bc9f401dfad8ca94909917006b65",
+      "tam": 80138
+    },
+    {
+      "destino": "mods/iris-fabric-1.10.8+mc1.21.11.jar",
+      "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/ka9PDlsN/iris-fabric-1.10.8%2Bmc1.21.11.jar",
+      "sha1": "acfbe6d065b6c35d85c14da04d35e073363f3acf",
+      "tam": 2807718
+    },
+    {
+      "destino": "mods/logical_zoom-0.0.34.jar",
+      "url": "https://cdn.modrinth.com/data/8bOImuGU/versions/BZnk4yTe/logical_zoom-0.0.34.jar",
+      "sha1": "08bbec0b82731ee87d4a98ad2bcd456364c02c90",
+      "tam": 118787
+    },
+    {
+      "destino": "mods/premiosalexitos-mod.jar",
+      "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/premiosalexitos-mod.jar",
+      "sha1": "4e8e801d7a9f52070e8dc117f9e66dd8ee1ed007",
+      "tam": 118344
+    }
+  ],
+  "pack": "",
+  "launcher": {
+    "version": "1.0.0",
+    "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/launcher.jar",
+    "sha1": "f34fe2f42283dd8bfa7cda729d2b1df6b4bd40f0",
+    "tam": 1854694
+  }
+}

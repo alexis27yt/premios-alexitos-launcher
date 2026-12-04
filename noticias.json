@@ -1,0 +1,24 @@
+{
+  "noticias": [
+    {
+      "titulo": "¡Bienvenido a la gala!",
+      "texto": "Este es el launcher oficial de los Premios Alexitos 2026. Escribe tu usuario y la clave del evento y dale JUGAR: se instala todo solo.",
+      "fecha": "4 dic"
+    },
+    {
+      "titulo": "Domingo 27 de diciembre",
+      "texto": "La ceremonia empieza a las 4:00 PM (hora de México). Llega antes para la alfombra roja, las fotos y la prensa.",
+      "fecha": ""
+    },
+    {
+      "titulo": "Ponte guapo",
+      "texto": "Dentro del server usa /vestir para elegir sombrero, saco y zapatos. ¡El mejor vestido sale en la foto final!",
+      "fecha": ""
+    },
+    {
+      "titulo": "Habla con V",
+      "texto": "En la gala hay chat de voz por cercanía: mantén presionada la V para hablar. Durante la ceremonia solo se escucha el escenario.",
+      "fecha": ""
+    }
+  ]
+}

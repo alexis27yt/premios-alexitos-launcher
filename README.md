@@ -1,5 +1,9 @@
 # Launcher · Premios Alexitos 2026
 
+## ⬇️ Descargar
+
+**[PremiosAlexitos2026-Instalador.exe](https://github.com/alexis27yt/premios-alexitos-launcher/raw/descargas/PremiosAlexitos2026-Instalador.exe)** (Windows, ~32 MB)
+
 Launcher oficial para entrar desde **Minecraft Java** a la gala de los Premios Alexitos 2026
 (domingo 27 de diciembre de 2026, 4:00 PM, hora de México).
 
