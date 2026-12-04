@@ -8,3 +8,5 @@ Rama solo con archivos para descargar.
 
 `piper_windows.zip`: Piper 2023.11.14-2 (MIT, https://github.com/rhasspy/piper) para las voces de la prensa.
 `voces/`: es_MX-claude-high (Apache-2.0) y es_MX-ald-medium (Unlicense) de https://huggingface.co/rhasspy/piper-voices. Al .json de ald se le quitaron los fonemas de dos letras para que funcione con esta versión de Piper.
+
+`premios-alexitos-pack.zip`: pack de texturas de la gala (lo manda el server al entrar).
