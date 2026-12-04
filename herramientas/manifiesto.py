@@ -15,8 +15,10 @@ MODRINTH = {   # slug: versión exacta para 1.21.11
 # archivo de la rama descargas -> (destino dentro de la carpeta del juego, sistema o None)
 PROPIOS = {"premiosalexitos-mod.jar": ("mods/premiosalexitos-mod.jar", None),
            "ffmpeg.exe": ("premios/ffmpeg/ffmpeg.exe", "windows"),
-           "piper_windows.zip": ("premios/piper.zip", "windows")}
-EXTRAER = {"piper_windows.zip": "premios/piper"}   # zips que el launcher descomprime
+           "piper_windows.zip": ("premios/piper.zip", "windows"),
+           "vosk-modelo-es.zip": ("premios/vosk.zip", None)}
+EXTRAER = {"piper_windows.zip": "premios/piper",    # zips que el launcher descomprime
+           "vosk-modelo-es.zip": "premios/vosk"}
 PIEZA = int(os.environ.get("PIEZA_MB", "95")) * 1024 * 1024
 
 

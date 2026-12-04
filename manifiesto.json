@@ -39,8 +39,8 @@
     {
       "destino": "mods/premiosalexitos-mod.jar",
       "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/premiosalexitos-mod.jar",
-      "sha1": "bd4b043d1bc12cbf38ef2d9496ba774e501232e0",
-      "tam": 1950942
+      "sha1": "9b7e46450fd81543aaab21c769eb0c2f5bce6346",
+      "tam": 27669544
     },
     {
       "destino": "premios/ffmpeg/ffmpeg.exe",
@@ -56,6 +56,13 @@
       "tam": 22477236,
       "so": "windows",
       "extraer": "premios/piper"
+    },
+    {
+      "destino": "premios/vosk.zip",
+      "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/vosk-modelo-es.zip",
+      "sha1": "1fb7927648a979457b0ea9b5aee22b13d0d4c542",
+      "tam": 39817833,
+      "extraer": "premios/vosk"
     },
     {
       "destino": "premios/videos/prueba.mp4",
