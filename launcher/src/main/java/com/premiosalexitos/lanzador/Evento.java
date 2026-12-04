@@ -22,13 +22,29 @@ public final class Evento {
         JsonObject m = Datos.json(Red.texto(Datos.BASE + "manifiesto.json"));
         Path juego = Datos.juego();
         List<Red.Archivo> lista = new ArrayList<>();
+        List<Union> uniones = new ArrayList<>();
         Set<String> mods = new HashSet<>();
         for (JsonElement e : m.getAsJsonArray("archivos")) {
             JsonObject a = e.getAsJsonObject();
+            if (a.has("so") && !a.get("so").getAsString().equals(Datos.WINDOWS ? "windows" : "linux")) continue;   // p. ej. ffmpeg.exe
             String destino = a.get("destino").getAsString();
             Path f = juego.resolve(destino).normalize();
             if (!f.startsWith(juego)) continue;   // nunca fuera de la carpeta del juego
-            lista.add(new Red.Archivo(a.get("url").getAsString(), f, a.get("sha1").getAsString(), a.get("tam").getAsLong()));
+            Red.Archivo entero = new Red.Archivo(a.has("url") ? a.get("url").getAsString() : null, f, a.get("sha1").getAsString(), a.get("tam").getAsLong());
+            if (a.has("partes")) {
+                // archivos grandes (videos) van en partes de <100 MB por el límite de GitHub; se unen al final
+                if (!Red.listo(entero)) {
+                    List<Path> piezas = new ArrayList<>();
+                    int i = 0;
+                    for (JsonElement pe : a.getAsJsonArray("partes")) {
+                        JsonObject q = pe.getAsJsonObject();
+                        Path pz = Datos.carpeta().resolve("partes").resolve(destino.replace('/', '_') + "." + (i++));
+                        piezas.add(pz);
+                        lista.add(new Red.Archivo(q.get("url").getAsString(), pz, q.get("sha1").getAsString(), q.get("tam").getAsLong()));
+                    }
+                    uniones.add(new Union(entero, piezas));
+                }
+            } else lista.add(entero);
             if (destino.startsWith("mods/")) mods.add(f.getFileName().toString());
         }
         // carpeta de mods cerrada: se borra lo que no venga en el manifiesto
@@ -42,6 +58,7 @@ public final class Evento {
         }
         Red.bajarTodos(lista, (h, t) -> aviso.estado("Descargando los archivos del evento… " + h / (1024 * 1024) + " de " + t / (1024 * 1024) + " MB",
                 0.68 + 0.27 * h / (double) t));
+        for (Union u : uniones) unir(u);
         opciones(juego, m);
         servidores(juego, servidor, puerto);
         String nuevo = null;
@@ -50,6 +67,17 @@ public final class Evento {
             if (Version.menor(Datos.VERSION, l.get("version").getAsString())) nuevo = l.get("url").getAsString() + "|" + l.get("sha1").getAsString() + "|" + l.get("tam").getAsLong();
         }
         return new Resultado(m, nuevo);
+    }
+
+    private record Union(Red.Archivo destino, List<Path> piezas) {}
+
+    private static void unir(Union u) throws IOException {
+        Path f = u.destino().destino(), tmp = f.resolveSibling(f.getFileName() + ".uniendo");
+        Files.createDirectories(f.getParent());
+        try (var out = Files.newOutputStream(tmp)) { for (Path p : u.piezas()) Files.copy(p, out); }
+        if (!u.destino().sha1().equalsIgnoreCase(Red.sha1(tmp))) { Files.deleteIfExists(tmp); throw new IOException("El video llegó dañado: " + f.getFileName()); }
+        Files.move(tmp, f, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        for (Path p : u.piezas()) Files.deleteIfExists(p);
     }
 
     private static void borrar(Path d) throws IOException {

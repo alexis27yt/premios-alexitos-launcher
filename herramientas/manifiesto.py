@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Arma manifiesto.json: mods de Modrinth + archivos propios (rama 'descargas').
 
-Uso: python3 herramientas/manifiesto.py <carpeta_descargas> <url_base_descargas> [salida]
-  carpeta_descargas: copia local de lo que hay en la rama 'descargas' (mod, launcher.jar, videos…)
+Uso: python3 herramientas/manifiesto.py <carpeta_descargas> <url_base_descargas> [salida] [carpeta_videos]
+  carpeta_descargas: copia local de la rama 'descargas' (mod, launcher.jar, ffmpeg.exe, videos/…)
+  carpeta_videos: videos ya preparados (<id>.mp4, 720p). Se parten en piezas de 95 MB dentro de
+                  carpeta_descargas/videos/ (GitHub no acepta archivos de más de 100 MB).
 """
 import hashlib, json, os, sys, urllib.request
 
@@ -10,8 +12,10 @@ MODRINTH = {   # slug: versión exacta para 1.21.11
     "fabric-api": "0.141.7", "sodium": "0.8.15-beta.2", "lithium": "0.21.4",
     "ferrite-core": "8.2.0", "iris": "1.10.8", "logical-zoom": "0.0.34",
 }
-# archivo de la rama descargas -> destino dentro de la carpeta del juego
-PROPIOS = {"premiosalexitos-mod.jar": "mods/premiosalexitos-mod.jar"}
+# archivo de la rama descargas -> (destino dentro de la carpeta del juego, sistema o None)
+PROPIOS = {"premiosalexitos-mod.jar": ("mods/premiosalexitos-mod.jar", None),
+           "ffmpeg.exe": ("premios/ffmpeg/ffmpeg.exe", "windows")}
+PIEZA = int(os.environ.get("PIEZA_MB", "95")) * 1024 * 1024
 
 
 def sha1(p):
@@ -36,11 +40,40 @@ def main():
     carpeta, base = sys.argv[1], sys.argv[2].rstrip("/") + "/"
     salida = sys.argv[3] if len(sys.argv) > 3 else "manifiesto.json"
     archivos = [modrinth(s, v) for s, v in MODRINTH.items()]
-    for nombre, destino in PROPIOS.items():
+    for nombre, (destino, so) in PROPIOS.items():
         p = os.path.join(carpeta, nombre)
-        archivos.append({"destino": destino, "url": base + nombre, "sha1": sha1(p), "tam": os.path.getsize(p)})
-    # videos y voces (7b/7c): todo lo que esté en videos/ y voces/
-    for sub in ("videos", "voces"):
+        if not os.path.exists(p):
+            continue
+        a = {"destino": destino, "url": base + nombre, "sha1": sha1(p), "tam": os.path.getsize(p)}
+        if so:
+            a["so"] = so
+        archivos.append(a)
+    # videos: se parten en piezas
+    vids = sys.argv[4] if len(sys.argv) > 4 else None
+    dv = os.path.join(carpeta, "videos")
+    if vids:
+        os.makedirs(dv, exist_ok=True)
+        for n in sorted(os.listdir(dv)):
+            os.remove(os.path.join(dv, n))
+        for n in sorted(os.listdir(vids)):
+            if not n.endswith(".mp4"):
+                continue
+            p = os.path.join(vids, n)
+            partes = []
+            with open(p, "rb") as f:
+                i = 0
+                while True:
+                    b = f.read(PIEZA)
+                    if not b:
+                        break
+                    pn = f"{n}.{i:02d}"
+                    with open(os.path.join(dv, pn), "wb") as o:
+                        o.write(b)
+                    partes.append({"url": f"{base}videos/{pn}", "sha1": hashlib.sha1(b).hexdigest(), "tam": len(b)})
+                    i += 1
+            archivos.append({"destino": f"premios/videos/{n}", "sha1": sha1(p), "tam": os.path.getsize(p), "partes": partes})
+    # voces (7c)
+    for sub in ("voces",):
         d = os.path.join(carpeta, sub)
         if os.path.isdir(d):
             for n in sorted(os.listdir(d)):

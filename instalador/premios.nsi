@@ -6,7 +6,7 @@ SetCompressor /SOLID lzma
 
 !define NOMBRE "Premios Alexitos 2026"
 !define CARPETA "PremiosAlexitos2026"
-!define VERSION "1.0.0"
+!define VERSION "1.1.0"
 !define DESINST "Software\Microsoft\Windows\CurrentVersion\Uninstall\${CARPETA}"
 
 Name "${NOMBRE}"
