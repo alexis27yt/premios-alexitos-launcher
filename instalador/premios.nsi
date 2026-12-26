@@ -1,7 +1,7 @@
-; Instalador de Windows — Premios Alexitos 2026
+﻿; Instalador de Windows — Premios Alexitos 2026
 ; Se compila con: makensis -DJRE=<carpeta jre> -DSALIDA=<carpeta jars> premios.nsi
 Unicode true
-SetCompressor /SOLID lzma
+SetCompressor zlib      ; compresión normal, archivo por archivo
 !include "MUI2.nsh"
 
 !define NOMBRE "Premios Alexitos 2026"
@@ -19,6 +19,9 @@ VIAddVersionKey "ProductName" "${NOMBRE}"
 VIAddVersionKey "FileDescription" "Instalador del launcher de los Premios Alexitos 2026"
 VIAddVersionKey "FileVersion" "${VERSION}"
 VIAddVersionKey "LegalCopyright" "alexis27yt"
+VIAddVersionKey "CompanyName" "alexis27yt"
+VIAddVersionKey "ProductVersion" "${VERSION}"
+VIAddVersionKey "OriginalFilename" "PremiosAlexitos2026-Instalador.exe"
 
 !define MUI_ICON "premios.ico"
 !define MUI_UNICON "premios.ico"
@@ -36,15 +39,19 @@ VIAddVersionKey "LegalCopyright" "alexis27yt"
 !define MUI_FINISHPAGE_RUN_TEXT "Abrir el launcher ahora"
 !define MUI_FINISHPAGE_RUN_FUNCTION Abrir
 
-!insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_INSTFILES
-!insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "Spanish"
 
 Function Abrir
   Exec '"$INSTDIR\runtime\bin\javaw.exe" -jar "$INSTDIR\app\arranque.jar"'
+FunctionEnd
+
+AutoCloseWindow true
+Function .onInstSuccess
+  IfSilent +2
+    Call Abrir
 FunctionEnd
 
 Section "Launcher"
