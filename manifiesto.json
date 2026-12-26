@@ -1,0 +1,123 @@
+{
+  "archivos": [
+    {
+      "destino": "mods/fabric-api-0.141.7+1.21.11.jar",
+      "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/aBAd8A8F/fabric-api-0.141.7%2B1.21.11.jar",
+      "sha1": "e5805026aba354802b6117cc69ec483650909a73",
+      "tam": 2426111
+    },
+    {
+      "destino": "mods/sodium-fabric-0.8.15-beta.2+mc1.21.11.jar",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/UzQrEoZh/sodium-fabric-0.8.15-beta.2%2Bmc1.21.11.jar",
+      "sha1": "7a6a01301d2ead55fff656da616c1083195e3a81",
+      "tam": 1915380
+    },
+    {
+      "destino": "mods/lithium-fabric-0.21.4+mc1.21.11.jar",
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/Ow7wA0kG/lithium-fabric-0.21.4%2Bmc1.21.11.jar",
+      "sha1": "203bdcb26e97b3217b045e1182651a7d7b6462ec",
+      "tam": 900462
+    },
+    {
+      "destino": "mods/ferritecore-8.2.0-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/Ii0gP3D8/ferritecore-8.2.0-fabric.jar",
+      "sha1": "c2e2f5e008f5bc9f401dfad8ca94909917006b65",
+      "tam": 80138
+    },
+    {
+      "destino": "mods/iris-fabric-1.10.8+mc1.21.11.jar",
+      "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/ka9PDlsN/iris-fabric-1.10.8%2Bmc1.21.11.jar",
+      "sha1": "acfbe6d065b6c35d85c14da04d35e073363f3acf",
+      "tam": 2807718
+    },
+    {
+      "destino": "mods/logical_zoom-0.0.34.jar",
+      "url": "https://cdn.modrinth.com/data/8bOImuGU/versions/BZnk4yTe/logical_zoom-0.0.34.jar",
+      "sha1": "08bbec0b82731ee87d4a98ad2bcd456364c02c90",
+      "tam": 118787
+    },
+    {
+      "destino": "mods/premiosalexitos-mod.jar",
+      "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/premiosalexitos-mod-1.18.0.jar",
+      "sha1": "d00675c691d44c81a376ee3d6d6789beaa21a307",
+      "tam": 37658939
+    },
+    {
+      "destino": "premios/ffmpeg/ffmpeg.exe",
+      "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/ffmpeg.exe",
+      "sha1": "5f512784c8b2f4a1990a9b3882f0d827637eac4d",
+      "tam": 4232192,
+      "so": "windows"
+    },
+    {
+      "destino": "premios/piper.zip",
+      "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/piper_windows.zip",
+      "sha1": "48b7ae8a46c07124aacbd112a1ba0ed4a913e3f0",
+      "tam": 22477236,
+      "so": "windows",
+      "extraer": "premios/piper"
+    },
+    {
+      "destino": "premios/vosk.zip",
+      "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/vosk-modelo-es.zip",
+      "sha1": "1fb7927648a979457b0ea9b5aee22b13d0d4c542",
+      "tam": 39817833,
+      "extraer": "premios/vosk"
+    },
+    {
+      "destino": "premios/videos/bloopers.vid",
+      "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/videos/bloopers.vid",
+      "sha1": "b9d5eede05aabd9351b3ba708c32a7790d9a0c70",
+      "tam": 79844257
+    },
+    {
+      "destino": "premios/videos/finalistas.vid",
+      "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/videos/finalistas.vid",
+      "sha1": "24b9ac9473e9b2498ac1da83091aaa5babc8c996",
+      "tam": 80625065
+    },
+    {
+      "destino": "premios/videos/resumen.vid",
+      "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/videos/resumen.vid",
+      "sha1": "9f145297bf279163190be0ee09290ea7080ef1b1",
+      "tam": 78363773
+    },
+    {
+      "destino": "premios/videos/trailer.vid",
+      "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/videos/trailer.vid",
+      "sha1": "ae9b42fdebf5b99e345f4c9bbea4960f70a627fd",
+      "tam": 97863347
+    },
+    {
+      "destino": "premios/voces/es_MX-ald-medium.onnx",
+      "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/voces/es_MX-ald-medium.onnx",
+      "sha1": "23f0c1b5cf4793a19e794e65034f2046dc9da3f5",
+      "tam": 63221984
+    },
+    {
+      "destino": "premios/voces/es_MX-ald-medium.onnx.json",
+      "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/voces/es_MX-ald-medium.onnx.json",
+      "sha1": "00e426dc709a4398126ac284f0c05ec53371cdea",
+      "tam": 3040
+    },
+    {
+      "destino": "premios/voces/es_MX-claude-high.onnx",
+      "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/voces/es_MX-claude-high.onnx",
+      "sha1": "6fb8dbfcea9a48700f014f38c52a983ae53bfcba",
+      "tam": 63122309
+    },
+    {
+      "destino": "premios/voces/es_MX-claude-high.onnx.json",
+      "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/voces/es_MX-claude-high.onnx.json",
+      "sha1": "c656223a694c74adcce2109b2ecd40ce20c21500",
+      "tam": 4963
+    }
+  ],
+  "pack": "",
+  "launcher": {
+    "version": "1.3.1",
+    "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/launcher.jar",
+    "sha1": "603122563dc90a12bb7f44f6d43f68893c87a903",
+    "tam": 1855787
+  }
+}
