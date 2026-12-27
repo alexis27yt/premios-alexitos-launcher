@@ -38,9 +38,9 @@
     },
     {
       "destino": "mods/premiosalexitos-mod.jar",
-      "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/premiosalexitos-mod-1.21.0.jar",
-      "sha1": "8ec1baf86c8e0e4d70764074f0e843af3820a693",
-      "tam": 37676239
+      "url": "https://raw.githubusercontent.com/alexis27yt/premios-alexitos-launcher/descargas/premiosalexitos-mod-1.22.0.jar",
+      "sha1": "54b5ac43e54ab8a3349286404a327c0f332624af",
+      "tam": 41538477
     },
     {
       "destino": "premios/ffmpeg/ffmpeg.exe",
