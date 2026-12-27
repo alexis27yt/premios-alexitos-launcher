@@ -100,6 +100,16 @@ public final class Lanzador extends JFrame {
         estado.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 14));
         estado.setBounds(560, y + 4, 260, 40);
         for (JComponent c : new JComponent[]{lu, lc, usuario, opciones, jugar, estado}) l.add(c);
+        // solo a quien le toca el modo súper ligero: se le confirma arriba de su usuario
+        JLabel ligero = new JLabel("★ Modo súper ligero: ACTIVADO");
+        ligero.setForeground(new Color(124, 252, 124)); ligero.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
+        ligero.setBounds(40, y - 54, 300, 20); ligero.setVisible(SuperLigero.es(aj.usuario)); l.add(ligero);
+        usuario.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            private void ve() { ligero.setVisible(SuperLigero.es(usuario.getText())); }
+            @Override public void insertUpdate(javax.swing.event.DocumentEvent e) { ve(); }
+            @Override public void removeUpdate(javax.swing.event.DocumentEvent e) { ve(); }
+            @Override public void changedUpdate(javax.swing.event.DocumentEvent e) { ve(); }
+        });
         getRootPane().setDefaultButton(null);
         KeyAdapter enter = new KeyAdapter() { @Override public void keyPressed(KeyEvent e) { if (e.getKeyCode() == KeyEvent.VK_ENTER) jugar(); } };
         usuario.addKeyListener(enter);
@@ -195,7 +205,8 @@ public final class Lanzador extends JFrame {
                 Instalador.Perfil perfil = Instalador.instalar(this::avisar);
                 Evento.Resultado ev = Evento.preparar(this::avisar, r.servidor(), r.puerto());
                 if (ev.launcherNuevo() != null && actualizarLauncher(ev.launcherNuevo())) return;
-                avisar("¡Abriendo Minecraft! Bienvenido, " + u + ".", 1);
+                boolean ligero = SuperLigero.pon(u, Datos.juego());
+                avisar(ligero ? "★ Modo súper ligero PUESTO. ¡Abriendo Minecraft!" : "¡Abriendo Minecraft! Bienvenido, " + u + ".", 1);
                 Process pr = Juego.arrancar(perfil, u, Datos.memoria(aj), r.servidor(), r.puerto());
                 long t0 = System.currentTimeMillis();
                 SwingUtilities.invokeLater(() -> { if (musica != null) musica.stop(); setState(Frame.ICONIFIED); });
